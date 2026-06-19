@@ -1,0 +1,21 @@
+body {
+  background: var(--kern-color-layout-background-default);
+}
+
+.util {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32px;
+  padding-top: 24px;
+  flex-wrap: wrap;
+}
+
+.hero {
+  background: var(--kern-color-action-default);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}

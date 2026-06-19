@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import IndexApp from '../components/IndexApp.jsx';
+import '../styles/index.css';
+---
+<Layout title="Work&Stay Germany — Serviceportal">
+  <IndexApp client:only="react" />
+</Layout>

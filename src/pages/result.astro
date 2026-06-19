@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ResultApp from '../components/ResultApp.jsx';
+import '../styles/result.css';
+---
+<Layout title="Ihr Ergebnis — Work and Stay in Germany">
+  <ResultApp client:only="react" />
+</Layout>

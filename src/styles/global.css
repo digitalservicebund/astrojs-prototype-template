@@ -1,0 +1,93 @@
+@font-face {
+  font-family: "BundesSans";
+  src: url("./fonts/BundesSansWeb-Regular.woff2") format("woff2"),
+       url("./fonts/BundesSansWeb-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BundesSans";
+  src: url("./fonts/BundesSansWeb-Italic.woff2") format("woff2"),
+       url("./fonts/BundesSansWeb-Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BundesSans";
+  src: url("./fonts/BundesSansWeb-Bold.woff2") format("woff2"),
+       url("./fonts/BundesSansWeb-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BundesSans";
+  src: url("./fonts/BundesSansWeb-BoldItalic.woff2") format("woff2"),
+       url("./fonts/BundesSansWeb-BoldItalic.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BundesSans";
+  src: url("./fonts/BundesSansWeb-Bold.woff2") format("woff2"),
+       url("./fonts/BundesSansWeb-Bold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --kern-typography-font-family-default: "BundesSans", "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Override @kern-ux/native action color to match original design system (darkblue-700 = rgb(26,61,165)) */
+  --kern-color-action-default: rgb(26, 61, 165);
+}
+
+html {
+  /* Keep html at browser-default 16px so @kern-ux/native rem-based tokens resolve correctly */
+}
+
+body {
+  margin: 0;
+  min-width: 1344px;
+  background: var(--kern-color-layout-background-default);
+  /* Match original: body.kern { font-size: var(--kern-body-default-size) } = 18px */
+  font-size: var(--kern-typography-font-size-medium-static);
+  line-height: 1.5;
+  font-weight: var(--kern-typography-font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--kern-metric-space-x-large);
+  box-sizing: border-box;
+}
+
+.col {
+  max-width: 768px;
+  margin: 0 auto;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--kern-metric-space-x-large);
+  align-items: start;
+}
+
+.side {
+  position: sticky;
+  top: var(--kern-metric-space-large);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kern-20);
+}
