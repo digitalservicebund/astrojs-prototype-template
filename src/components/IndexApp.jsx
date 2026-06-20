@@ -24,11 +24,11 @@ function TopUtility() {
   return (
     <div className="util">
       <a href="#" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--kern-color-action-default)", textDecoration: "none", fontWeight: 500, fontSize: 18 }}>
-        <Icon name="arrow_forward" size={22} /> Deutsch <Icon name="expand_more" size={22} />
+        <Icon name="arrow-forward" size={22} /> Deutsch
       </a>
       {items.map((l) => (
         <a key={l} href="#" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--kern-color-action-default)", textDecoration: "none", fontWeight: 500, fontSize: 18 }}>
-          <Icon name="arrow_forward" size={22} /> {l}
+          <Icon name="arrow-forward" size={22} /> {l}
         </a>
       ))}
     </div>
@@ -58,7 +58,7 @@ function Masthead() {
               boxSizing: "content-box",
             }} />
             <Button appearance="secondary" icon="search" iconPosition="left">Suchen</Button>
-            <Button appearance="secondary" icon="menu" iconPosition="right">Menü</Button>
+            <Button appearance="secondary" icon="dehaze" iconPosition="right">Menü</Button>
           </div>
         </div>
       </div>
@@ -100,7 +100,7 @@ function ServiceCard({ s }) {
       <h3 style={{ font: "600 21px/1.3 var(--kern-typography-font-family-default)", margin: "0 0 16px", color: "var(--kern-color-layout-text-default)" }}>{s.title}</h3>
       <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 24 }}>
         {s.links.map((l) => (
-          <Link key={l} href="#" icon="arrow_forward" iconPosition="left">{l}</Link>
+          <Link key={l} href="#" icon="arrow-forward" iconPosition="left">{l}</Link>
         ))}
       </div>
       <div style={{ marginTop: "auto" }}>

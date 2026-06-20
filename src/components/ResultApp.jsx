@@ -6,11 +6,11 @@ const BASE = import.meta.env.BASE_URL;
 export default function App() {
   return (
     <div>
-      <AppMasthead right={<Link href={BASE} icon="arrow_back" iconPosition="left">Zur Startseite</Link>} wappenColors={FLAG} />
+      <AppMasthead right={<Link href={BASE} icon="arrow-back" iconPosition="left">Zur Startseite</Link>} wappenColors={FLAG} />
       <main className="wrap" style={{ padding:"40px 32px 64px" }}>
         <div className="col">
           <div style={{ marginBottom:16 }}>
-            <Badge type="success" icon="check_circle">Ihr Ergebnis</Badge>
+            <Badge type="success" icon="success">Ihr Ergebnis</Badge>
           </div>
           <h1 style={{ font:"600 48px/1.12 var(--kern-typography-font-family-fira-sans)", margin:"0 0 24px", color:"var(--kern-color-layout-text-default)" }}>IT-Kräfte: Ihr Weg nach Deutschland</h1>
 
@@ -38,7 +38,7 @@ export default function App() {
                   <span className="visa-opt__title">{v.title}</span>
                   <span className="visa-opt__desc">{v.desc}</span>
                 </span>
-                <span className="visa-opt__chevron"><Icon name="arrow_forward" size={24} /></span>
+                <span className="visa-opt__chevron"><Icon name="arrow-forward" size={24} /></span>
               </a>
             ))}
           </div>
@@ -56,7 +56,7 @@ export default function App() {
                   Erstellen Sie ein kostenloses Work&amp;Stay-Konto, um Ihre persönlichen Schritte zu speichern und Ihren Antrag vorzubereiten.
                 </p>
                 <div style={{ display:"flex", gap:12, flexWrap:"wrap" }}>
-                  <Button appearance="primary" icon="arrow_forward" onClick={() => { window.location.href = BASE + "register"; }}>Konto erstellen &amp; Antrag starten</Button>
+                  <Button appearance="primary" icon="arrow-forward" onClick={() => { window.location.href = BASE + "register"; }}>Konto erstellen &amp; Antrag starten</Button>
                   <Button appearance="secondary">Zu Visum &amp; Aufenthalt</Button>
                 </div>
               </div>

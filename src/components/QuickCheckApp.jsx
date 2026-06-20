@@ -62,8 +62,8 @@ export default function App() {
             </div>
           </fieldset>
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginTop:32 }}>
-            <Button appearance="tertiary" icon="arrow_back" iconPosition="left" onClick={() => { window.location.href = BASE; }}>Zurück</Button>
-            <Button appearance="primary" icon="arrow_forward" disabled={!choice} onClick={() => { if (choice) window.location.href = BASE + "result"; }}>Weiter</Button>
+            <Button appearance="tertiary" icon="arrow-back" iconPosition="left" onClick={() => { window.location.href = BASE; }}>Zurück</Button>
+            <Button appearance="primary" icon="arrow-forward" disabled={!choice} onClick={() => { if (choice) window.location.href = BASE + "result"; }}>Weiter</Button>
           </div>
         </div>
       </main>

@@ -1,25 +1,40 @@
-import { useState } from 'react';
+const KERN_ICON_SET = new Set([
+  'home','arrow-up','arrow-down','arrow-forward','arrow-back','info','success','warning','danger',
+  'open-in-new','download','logout','checklist','mail','edit','sign-language','easy-language',
+  'autorenew','add','close','delete','search','question-mark','more-vert','content-copy',
+  'visibility','visibility-off','check','drive-folder-upload','chevron-left','chevron-right',
+  'keyboard-double-arrow-left','keyboard-double-arrow-right','language','dehaze','account-circle',
+]);
 
-export function Icon({ name, size = 24, fill = false, weight = 400, color, style = {}, className = '', ...rest }) {
+function kernIconSizeClass(size) {
+  if (!size) return '';
+  if (size <= 16) return ' kern-icon--small';
+  if (size <= 28) return '';
+  if (size <= 40) return ' kern-icon--large';
+  return ' kern-icon--x-large';
+}
+
+export function Icon({ name, size, color, className = '', style: styleProp = {}, ...rest }) {
+  if (KERN_ICON_SET.has(name)) {
+    // KERN icons render via CSS mask + background-color; color prop sets background-color (not CSS color)
+    const colorStyle = color ? { backgroundColor: color } : {};
+    const combined = { ...colorStyle, ...styleProp };
+    return (
+      <span
+        className={`kern-icon kern-icon--${name}${kernIconSizeClass(size)}${className ? ` ${className}` : ''}`}
+        aria-hidden="true"
+        style={Object.keys(combined).length ? combined : undefined}
+        {...rest}
+      />
+    );
+  }
+  // Decorative icon not in KERN set — Material Symbols Rounded fallback (uses CSS color)
+  const px = typeof size === 'number' ? size : 24;
   return (
     <span
       className={`material-symbols-rounded${className ? ` ${className}` : ''}`}
       aria-hidden="true"
-      style={{
-        fontFamily: "'Material Symbols Rounded'",
-        fontSize: typeof size === 'number' ? `${size}px` : size,
-        lineHeight: 1,
-        width: typeof size === 'number' ? `${size}px` : size,
-        height: typeof size === 'number' ? `${size}px` : size,
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color,
-        userSelect: 'none',
-        flex: 'none',
-        fontVariationSettings: `'FILL' ${fill ? 1 : 0}, 'wght' ${weight}, 'GRAD' 0, 'opsz' ${typeof size === 'number' ? Math.max(20, Math.min(48, size)) : 24}`,
-        ...style,
-      }}
+      style={{ fontFamily: "'Material Symbols Rounded'", fontSize: px, lineHeight: 1, width: px, height: px, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: 'none', userSelect: 'none', color, ...styleProp }}
       {...rest}
     >
       {name}
@@ -27,114 +42,55 @@ export function Icon({ name, size = 24, fill = false, weight = 400, color, style
   );
 }
 
-const BTN_SIZES = {
-  small:   { padV: 8,  padH: 16, font: 16, icon: 20, min: 40, gap: 8 },
-  default: { padV: 12, padH: 20, font: 18, icon: 24, min: 48, gap: 8 },
-  large:   { padV: 16, padH: 24, font: 21, icon: 24, min: 56, gap: 8 },
-};
-const BTN_SKINS = {
-  primary:   { bg: 'var(--kern-color-action-default)',            color: 'var(--kern-color-action-on-default)',  border: 'var(--kern-color-action-default)' },
-  secondary: { bg: 'var(--kern-color-layout-background-default)', color: 'var(--kern-color-action-default)',    border: 'var(--kern-color-action-default)' },
-  tertiary:  { bg: 'transparent',                                 color: 'var(--kern-color-action-default)',    border: 'transparent' },
-  danger:    { bg: 'var(--kern-color-feedback-danger)',           color: 'var(--kern-color-action-on-default)', border: 'var(--kern-color-feedback-danger)' },
-};
-
-export function Button({ appearance = 'primary', icon, iconPosition = 'right', fullWidth, size, children, onClick, disabled, type = 'button', style = {}, ...rest }) {
-  const [hover, setHover] = useState(false);
-  const s = BTN_SIZES[size] || BTN_SIZES.default;
-  const skin = BTN_SKINS[appearance] || BTN_SKINS.primary;
-  const hoverBg = hover && !disabled
-    ? appearance === 'primary' ? 'color-mix(in srgb, var(--kern-color-action-default) 82%, white)'
-    : appearance === 'danger'  ? 'color-mix(in srgb, var(--kern-color-feedback-danger) 82%, white)'
-    : 'color-mix(in srgb, var(--kern-color-action-default) 8%, transparent)'
-    : skin.bg;
+export function Button({ appearance = 'primary', icon, iconPosition = 'right', fullWidth, size, children, onClick, disabled, type = 'button', className = '', ...rest }) {
+  const sizeClass = (size === 'small' || size === 'x-small') ? ' kern-btn--x-small' : '';
+  const blockClass = fullWidth ? ' kern-btn--block' : '';
   return (
     <button
       type={type}
       disabled={disabled}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
       onClick={onClick}
-      style={{
-        fontFamily: 'var(--kern-typography-font-family-default)',
-        fontWeight: 600,
-        fontSize: s.font,
-        lineHeight: 1.2,
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: s.gap,
-        padding: `${s.padV}px ${s.padH}px`,
-        minHeight: s.min,
-        width: fullWidth ? '100%' : undefined,
-        border: `2px solid ${skin.border}`,
-        borderRadius: 'var(--kern-metric-border-radius-default)',
-        cursor: disabled ? 'not-allowed' : 'pointer',
-        opacity: disabled ? 0.38 : 1,
-        textDecoration: 'none',
-        boxSizing: 'border-box',
-        transition: 'background-color .12s ease, color .12s ease, border-color .12s ease',
-        background: hoverBg,
-        color: skin.color,
-        appearance: 'none',
-        ...style,
-      }}
+      className={`kern-btn kern-btn--${appearance}${sizeClass}${blockClass}${className ? ` ${className}` : ''}`}
       {...rest}
     >
-      {icon && iconPosition === 'left' && <Icon name={icon} size={s.icon} />}
-      {children}
-      {icon && iconPosition === 'right' && <Icon name={icon} size={s.icon} />}
+      {icon && iconPosition === 'left' && <Icon name={icon} />}
+      <span className="kern-label">{children}</span>
+      {icon && iconPosition === 'right' && <Icon name={icon} />}
     </button>
   );
 }
 
-export function Card({ children, style, padding = '24px' }) {
+export function Card({ children, style, className = '' }) {
+  // kern-card is display:flex align-items:flex-start, so children shrink to content width.
+  // Visual overrides (background/boxShadow) go on the article; layout styles go on the inner div
+  // which carries width:100% to override align-items:flex-start and restore full-width children.
+  const { background, boxShadow, ...innerStyle } = style || {};
+  const articleStyle = {};
+  if (background !== undefined) articleStyle.background = background;
+  if (boxShadow !== undefined) articleStyle.boxShadow = boxShadow;
   return (
-    <div style={{
-      display: 'block',
-      background: 'var(--kern-color-layout-background-default-contextual, #FFF)',
-      borderRadius: 'var(--kern-metric-border-radius-default, 4px)',
-      boxShadow: 'inset 0 0 0 1px var(--kern-color-decorative-border-contextual, #C0C3D5)',
-      padding,
-      boxSizing: 'border-box',
-      color: 'var(--kern-color-layout-text-default-contextual)',
-      ...style,
-    }}>
-      {children}
-    </div>
+    <article
+      className={`kern-card${className ? ` ${className}` : ''}`}
+      style={Object.keys(articleStyle).length ? articleStyle : undefined}
+    >
+      <div style={{ padding: 'var(--kern-metric-space-large, 24px)', width: '100%', boxSizing: 'border-box', flex: 1, ...innerStyle }}>
+        {children}
+      </div>
+    </article>
   );
 }
 
-const ACTION_COLOR = 'var(--kern-color-action-default)';
-
-export function Link({ href = '#', icon, iconPosition = 'right', size = 'default', children, style = {}, ...rest }) {
-  const fontSize = size === 'large' ? 21 : size === 'small' ? 16 : 18;
-  const iconSize = size === 'large' ? 24 : size === 'small' ? 20 : 24;
-  const [hover, setHover] = useState(false);
+export function Link({ href = '#', icon, iconPosition = 'right', size, children, className = '', ...rest }) {
+  const smallClass = size === 'small' ? ' kern-link--small' : '';
   return (
     <a
       href={href}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      style={{
-        fontFamily: 'var(--kern-typography-font-family-default)',
-        fontWeight: 500,
-        fontSize,
-        color: ACTION_COLOR,
-        textDecoration: 'none',
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 4,
-        cursor: 'pointer',
-        ...style,
-      }}
+      className={`kern-link${smallClass}${className ? ` ${className}` : ''}`}
       {...rest}
     >
-      {icon && iconPosition === 'left' && <Icon name={icon} size={iconSize} style={{ marginTop: '-0.1em' }} />}
-      <span style={{ textDecorationLine: 'underline', textUnderlineOffset: '2px', textDecorationThickness: hover ? '3px' : '1px' }}>
-        {children}
-      </span>
-      {icon && iconPosition === 'right' && <Icon name={icon} size={iconSize} style={{ marginTop: '-0.1em' }} />}
+      {icon && iconPosition === 'left' && <Icon name={icon} />}
+      {children}
+      {icon && iconPosition === 'right' && <Icon name={icon} />}
     </a>
   );
 }
@@ -149,7 +105,7 @@ export function Badge({ type = 'info', icon, children }) {
   const mappedIcon = icon ? resolveIcon(icon) : null;
   return (
     <span className={`kern-badge kern-badge--${effectiveType}`}>
-      {mappedIcon && <span className={`kern-icon kern-icon--${mappedIcon}`} aria-hidden="true" />}
+      {mappedIcon && <Icon name={mappedIcon} />}
       <span className="kern-label">{children}</span>
     </span>
   );
@@ -173,80 +129,51 @@ export function Alert({ type = 'info', title, children, style }) {
 let _id = 0;
 function uid() { return `k-${++_id}`; }
 
-export function Select({ label, options = [], defaultValue, id }) {
+export function Select({ label, options = [], defaultValue, id, name }) {
   const inputId = id || uid();
   return (
-    <div style={{ fontFamily: 'var(--kern-typography-font-family-default)' }}>
-      {label && (
-        <label htmlFor={inputId} style={{
-          display: 'block',
-          fontWeight: 'var(--kern-typography-font-weight-semi-bold)',
-          fontSize: 'var(--kern-typography-font-size-medium-static)',
-          marginBottom: 'var(--kern-metric-space-2x-small)',
-          color: 'var(--kern-color-layout-text-default)',
-        }}>{label}</label>
-      )}
-      <div style={{
-        position: 'relative',
-        display: 'flex',
-        alignItems: 'center',
-        background: 'var(--kern-color-layout-background-hued)',
-        border: 'var(--kern-metric-border-width-default) solid var(--kern-color-form-input-border-contextual)',
-        borderRadius: 'var(--kern-metric-border-radius-default)',
-      }}>
+    <div className="kern-form-input">
+      {label && <label className="kern-label" htmlFor={inputId}>{label}</label>}
+      <div className="kern-form-input__select-wrapper">
         <select
+          className="kern-form-input__select"
           id={inputId}
+          name={name}
           defaultValue={defaultValue}
-          style={{
-            flex: 1,
-            appearance: 'none',
-            border: 'none',
-            outline: 'none',
-            background: 'transparent',
-            fontFamily: 'var(--kern-typography-font-family-default)',
-            fontWeight: 'var(--kern-typography-font-weight-regular)',
-            fontSize: 'var(--kern-typography-font-size-medium-static)',
-            color: 'var(--kern-color-layout-text-default)',
-            padding: '12px var(--kern-metric-space-default)',
-            paddingRight: 44,
-            cursor: 'pointer',
-          }}
         >
-          {options.map((o) => (
-            <option key={o}>{o}</option>
-          ))}
+          {options.map((o) => {
+            const val = typeof o === 'string' ? o : o.value;
+            const lab = typeof o === 'string' ? o : o.label;
+            return <option key={val} value={val}>{lab}</option>;
+          })}
         </select>
-        <span style={{ position: 'absolute', right: 10, pointerEvents: 'none', color: 'var(--kern-color-layout-text-default)', display: 'inline-flex' }}>
-          <Icon name="expand_more" size={24} />
-        </span>
       </div>
     </div>
   );
 }
 
-export function Input({ label, type = 'text', id, required, hint, error, prefix, style, ...rest }) {
+export function Input({ label, type = 'text', id, required, hint, error, style, ...rest }) {
   const inputId = id || uid();
+  const hintId = hint ? `${inputId}-hint` : undefined;
+  const errorId = error ? `${inputId}-error` : undefined;
+  const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
   return (
-    <div className="kern-form-input" style={style}>
+    <div className={`kern-form-input${error ? ' kern-form-input--error' : ''}`} style={style}>
       <label className="kern-label" htmlFor={inputId}>{label}</label>
-      {hint && <span className="kern-hint kern-body kern-body--small">{hint}</span>}
-      <div style={{ position: 'relative', width: '100%' }}>
-        {prefix && (
-          <span style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: 'var(--kern-color-layout-text-muted)' }}>
-            {prefix}
-          </span>
-        )}
-        <input
-          id={inputId}
-          type={type}
-          className="kern-form-input__input"
-          required={required}
-          style={prefix ? { paddingLeft: 44 } : undefined}
-          {...rest}
-        />
-      </div>
+      {hint && <div className="kern-hint" id={hintId}>{hint}</div>}
+      <input
+        id={inputId}
+        type={type}
+        className={`kern-form-input__input${error ? ' kern-form-input__input--error' : ''}`}
+        required={required}
+        aria-describedby={describedBy}
+        {...rest}
+      />
       {error && (
-        <span className="kern-label" style={{ color: 'var(--kern-color-feedback-danger-contextual, #C31C13)', fontSize: 16 }}>{error}</span>
+        <p className="kern-error" id={errorId} role="alert">
+          <span className="kern-icon kern-icon--danger kern-icon--md" aria-hidden="true" />
+          <span className="kern-body">{error}</span>
+        </p>
       )}
     </div>
   );
@@ -263,12 +190,12 @@ export function Checkbox({ label, required, ...rest }) {
 }
 
 export function Divider({ label }) {
-  if (!label) return <hr className="kern-divider" />;
+  if (!label) return <hr className="kern-divider" aria-hidden="true" />;
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-      <hr className="kern-divider" style={{ flex: 1, margin: 0 }} />
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--kern-metric-space-small)' }}>
+      <hr className="kern-divider" aria-hidden="true" style={{ flex: 1, margin: 0 }} />
       <span className="kern-body kern-body--small">{label}</span>
-      <hr className="kern-divider" style={{ flex: 1, margin: 0 }} />
+      <hr className="kern-divider" aria-hidden="true" style={{ flex: 1, margin: 0 }} />
     </div>
   );
 }
@@ -278,7 +205,7 @@ export function ProgressBar({ value = 0, max = 100, height = 8, label, showValue
   return (
     <div style={{ fontFamily: 'var(--kern-typography-font-family-default)', ...style }} {...rest}>
       {(label || showValue) && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, fontWeight: 600, color: 'var(--kern-color-layout-text-muted)', marginBottom: 4 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, fontWeight: 600, color: 'var(--kern-color-layout-text-muted-contextual)', marginBottom: 'var(--kern-metric-space-x-small)' }}>
           <span>{label}</span>
           {showValue && <span>{Math.round(pct)}%</span>}
         </div>
@@ -288,12 +215,34 @@ export function ProgressBar({ value = 0, max = 100, height = 8, label, showValue
         aria-valuenow={value}
         aria-valuemin={0}
         aria-valuemax={max}
-        style={{ height, width: '100%', background: 'rgb(222, 246, 237)', borderRadius: 9999, overflow: 'hidden' }}
+        style={{ height, width: '100%', background: 'var(--kern-color-feedback-success-background-contextual, rgb(222, 246, 237))', borderRadius: 9999, overflow: 'hidden' }}
       >
         <div style={{ height: '100%', width: `${pct}%`, background: 'var(--kern-color-action-default)', borderRadius: 9999, transition: 'width .3s ease' }} />
       </div>
     </div>
   );
+}
+
+export function SectionCard({ sec, badge, action, children }) {
+  return (
+    <Card style={{ scrollMarginTop: 24 }}>
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:16, marginBottom: children ? 20 : 0 }}>
+        <div style={{ display:"flex", alignItems:"center", gap:12 }}>
+          <Icon name={sec.icon} size={28} color="var(--kern-color-action-default-contextual)" />
+          <h2 style={{ font:"600 24px/1.3 var(--kern-typography-font-family-default)", margin:0, color:"var(--kern-color-layout-text-default)" }}>{sec.title}</h2>
+        </div>
+        <div style={{ display:"flex", alignItems:"center", gap:16 }}>
+          {badge}
+          {action}
+        </div>
+      </div>
+      {children}
+    </Card>
+  );
+}
+
+export function SummaryRow({ children }) {
+  return <p style={{ font:"400 18px/1.5 var(--kern-typography-font-family-fira-sans)", color:"var(--kern-color-layout-text-muted)", margin:0 }}>{children}</p>;
 }
 
 export function DescriptionList({ items = [] }) {
@@ -350,4 +299,3 @@ export function KernWappen({ size = 48, color, colors, title = "Bundesadler", st
     </svg>
   );
 }
-

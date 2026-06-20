@@ -28,7 +28,7 @@ function RegisterForm() {
 
           <div style={{ margin:"24px 0" }}><Divider label="oder" /></div>
 
-          <Button appearance="secondary" fullWidth icon="badge" iconPosition="left">Mit BundID anmelden</Button>
+          <Button appearance="secondary" fullWidth icon="account-circle" iconPosition="left">Mit BundID anmelden</Button>
 
           <p style={{ textAlign:"center", margin:"24px 0 0", font:"400 18px/1.5 var(--kern-typography-font-family-fira-sans)", color:"var(--kern-color-layout-text-muted)" }}>
             Bereits registriert? <a href="#" className="kern-link">Jetzt anmelden</a>
@@ -42,7 +42,7 @@ function RegisterForm() {
 export default function App() {
   return (
     <div>
-      <AppMasthead right={<Link href={BASE} icon="arrow_back" iconPosition="left">Zurück zur Startseite</Link>} wappenColors={FLAG} />
+      <AppMasthead right={<Link href={BASE} icon="arrow-back" iconPosition="left">Zurück zur Startseite</Link>} wappenColors={FLAG} />
       <RegisterForm />
     </div>
   );
