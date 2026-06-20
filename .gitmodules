@@ -1,0 +1,3 @@
+[submodule ".claude/skills/kern-kit"]
+	path = .claude/skills/kern-kit
+	url = git@github.com:digitalservicebund/ds-prototype-kern.git
