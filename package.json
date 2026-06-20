@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:pages": "astro build && mkdir -p dist/$npm_package_config_distDir && mv dist/index.html dist/$npm_package_config_distDir/index.html",
+    "build:pages": "astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
