@@ -55,7 +55,7 @@ export default function App() {
                   Erstellen Sie ein kostenloses Work&amp;Stay-Konto, um Ihre persönlichen Schritte zu speichern und Ihren Antrag vorzubereiten.
                 </p>
                 <div style={{ display:"flex", gap:12, flexWrap:"wrap" }}>
-                  <Button appearance="primary" icon="arrow-forward" onClick={() => { window.location.href = BASE + "register"; }}>Konto erstellen &amp; Antrag starten</Button>
+                  <Button appearance="primary" icon="arrow-forward" onClick={() => { window.location.href = APP_BASE_URL + "register"; }}>Konto erstellen &amp; Antrag starten</Button>
                   <Button appearance="secondary">Zu Visum &amp; Aufenthalt</Button>
                 </div>
               </div>
