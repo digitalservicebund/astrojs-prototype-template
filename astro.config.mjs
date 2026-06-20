@@ -1,8 +1,9 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
+
 export default defineConfig({
   site: "https://digitalservicebund.github.io",
-  base: "/wsa-prototype/",
+  base: process.env.ASTRO_BASE ?? "/wsa-prototype/",
   integrations: [react()],
 });
