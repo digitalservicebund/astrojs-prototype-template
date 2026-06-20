@@ -1,0 +1,31 @@
+---
+import "@kern-ux/native/dist/kern.min.css";
+import "@kern-ux/native/dist/fonts/fira-sans.css";
+import "../styles/global.css";
+import AuthApp from "../components/AuthApp.jsx";
+import packageJson from "../../package.json";
+
+const base = import.meta.env.BASE_URL;
+const passwordHash = packageJson.config.passwordHash;
+---
+
+<!doctype html>
+<html lang="de">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Anmelden — Work and Stay Germany</title>
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200&display=block"
+        />
+        <script define:vars={{ passwordHash, base }}>
+            var c = document.cookie.split("; ").find(function(r) { return r.startsWith("ui-password="); });
+            var v = c ? c.split("=")[1] : "";
+            if (v === passwordHash) { window.location.replace(base); }
+        </script>
+    </head>
+    <body class="kern">
+        <AuthApp client:only="react" passwordHash={passwordHash} base={base} />
+    </body>
+</html>

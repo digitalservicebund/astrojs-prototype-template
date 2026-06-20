@@ -3,12 +3,14 @@ import "@kern-ux/native/dist/kern.min.css";
 import "@kern-ux/native/dist/fonts/fira-sans.css";
 import "../styles/global.css";
 import { Footer } from "../components/AppShell";
+import packageJson from "../../package.json";
 
 interface Props {
     title: string;
 }
 const { title } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const passwordHash = packageJson.config.passwordHash;
 
 const FLAG = {
     1: "#DC0000",
@@ -66,6 +68,11 @@ const FOOTER_COLUMNS = [
             href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200&display=block"
         />
         <title>{title}</title>
+        <script define:vars={{ passwordHash, base }}>
+            var c = document.cookie.split("; ").find(function(r) { return r.startsWith("ui-password="); });
+            var v = c ? c.split("=")[1] : "";
+            if (v !== passwordHash) { window.location.replace(base + "auth"); }
+        </script>
     </head>
     <body class="kern">
         <slot />
