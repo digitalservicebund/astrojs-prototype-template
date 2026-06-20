@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "config": {
-    "distDir": "wsa-design-prototype-v0",
+    "distDir": "v0.1",
     "passwordHash": "7e69f1256856a0dfaa4f6dd69c1a70028c71f77181e5d81e9db4ea658fe9a15c"
   },
   "scripts": {
