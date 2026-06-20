@@ -2,7 +2,7 @@ import { Button, Input, Select, Link, SectionCard, SummaryRow } from '../lib/ker
 import { AppMasthead, Footer } from './AppShell.jsx';
 import { UserChip, StatusChip, ProfileSidebar } from './ProfileShared.jsx';
 
-const BASE = import.meta.env.BASE_URL;
+const APP_BASE_URL = import.meta.env.BASE_URL;
 
 const SECTIONS_DATA = [
   { id: "person",    icon: "account-circle", title: "Persönliche Daten",             status: "progress" },
@@ -16,7 +16,7 @@ const SECTIONS_DATA = [
 export default function App() {
   return (
     <div>
-      <AppMasthead right={<div style={{ display:"flex", alignItems:"center", gap:24 }}><Link href={BASE} icon="arrow-back" iconPosition="left">Zur Startseite</Link><UserChip /></div>}  />
+      <AppMasthead right={<div style={{ display:"flex", alignItems:"center", gap:24 }}><Link href={APP_BASE_URL} icon="arrow-back" iconPosition="left">Zur Startseite</Link><UserChip /></div>}  />
       <main className="wrap" style={{ padding:"40px 32px 64px" }}>
         <h1 style={{ font:"600 40px/1.15 var(--kern-typography-font-family-fira-sans)", margin:"0 0 8px", color:"var(--kern-color-layout-text-default)" }}>Mein Profil</h1>
         <p style={{ font:"400 21px/1.5 var(--kern-typography-font-family-fira-sans)", color:"var(--kern-color-layout-text-muted)", margin:"0 0 32px" }}>
@@ -27,7 +27,7 @@ export default function App() {
           <div style={{ display:"flex", flexDirection:"column", gap:24 }}>
             <div id="person">
               <SectionCard sec={SECTIONS_DATA[0]} badge={<StatusChip status={SECTIONS_DATA[0].status} />}>
-                <form onSubmit={(e) => { e.preventDefault(); window.location.href = BASE + "profile"; }} style={{ display:"flex", flexDirection:"column", gap:20 }}>
+                <form onSubmit={(e) => { e.preventDefault(); window.location.href = APP_BASE_URL + "profile"; }} style={{ display:"flex", flexDirection:"column", gap:20 }}>
                   <div className="form-grid">
                     <Input label="Vorname" defaultValue="Amira" required />
                     <Input label="Nachname" defaultValue="Khan" required />

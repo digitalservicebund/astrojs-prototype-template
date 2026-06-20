@@ -1,6 +1,7 @@
 import { Button, Card, Badge, Alert, Link, Icon } from '../lib/kern.jsx';
 import { AppMasthead, Footer } from './AppShell.jsx';
-import { APP_BASE_URL } from '../lib/base.js';
+
+const APP_BASE_URL = import.meta.env.BASE_URL;
 
 export default function App() {
   return (

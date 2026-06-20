@@ -4,7 +4,8 @@ import "@kern-ux/native/dist/fonts/fira-sans.css";
 import "../styles/global.css";
 import { Footer } from "../components/AppShell";
 import packageJson from "../../package.json";
-import { APP_BASE_URL } from "../lib/base.js";
+
+const APP_BASE_URL = import.meta.env.BASE_URL;
 
 interface Props {
     title: string;

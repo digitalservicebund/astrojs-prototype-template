@@ -1,5 +1,6 @@
 import { Link, KernWappen, FLAG } from '../lib/kern.jsx';
-import { APP_BASE_URL } from '../lib/base.js';
+
+const APP_BASE_URL = import.meta.env.BASE_URL;
 
 const FOOTER_COLUMNS = [
     {

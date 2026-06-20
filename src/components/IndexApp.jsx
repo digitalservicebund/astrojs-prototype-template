@@ -1,6 +1,7 @@
 import { Button, Card, Select, Icon, Link, KernWappen } from '../lib/kern.jsx';
 import { GermanFlag, Footer } from './AppShell.jsx';
-import { APP_BASE_URL } from '../lib/base.js';
+
+const APP_BASE_URL = import.meta.env.BASE_URL;
 
 const SERVICES = [
   { icon: "work", badge: "37.579 Jobs!", title: "Job in Deutschland finden",

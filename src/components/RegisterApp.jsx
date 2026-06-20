@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button, Input, Checkbox, Link, Divider } from '../lib/kern.jsx';
 import { AppMasthead, Footer } from './AppShell.jsx';
 
-const BASE = import.meta.env.BASE_URL;
+const APP_BASE_URL = import.meta.env.BASE_URL;
 
 function RegisterForm() {
   const [pw, setPw] = useState("");
@@ -18,7 +18,7 @@ function RegisterForm() {
         </p>
 
         <div style={{ background:"var(--kern-color-layout-background-default)", borderRadius:"var(--kern-metric-border-radius-default)", boxShadow:"inset 0 0 0 1px var(--kern-color-layout-border)", padding:32, boxSizing:"border-box" }}>
-          <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); if (!pw || pw === pw2) window.location.href = BASE + "empty-profile"; }} style={{ display:"flex", flexDirection:"column", gap:20 }}>
+          <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); if (!pw || pw === pw2) window.location.href = APP_BASE_URL + "empty-profile"; }} style={{ display:"flex", flexDirection:"column", gap:20 }}>
             <Input label="E-Mail-Adresse" type="email" placeholder="name@beispiel.de" hint="An diese Adresse senden wir Ihre Bestätigung." required />
             <Input label="Passwort" type="password" hint="Mindestens 8 Zeichen." value={pw} onChange={(e) => setPw(e.target.value)} required />
             <Input label="Passwort wiederholen" type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} error={mismatch ? "Die Passwörter stimmen nicht überein." : undefined} required />
@@ -42,7 +42,7 @@ function RegisterForm() {
 export default function App() {
   return (
     <div>
-      <AppMasthead right={<Link href={BASE} icon="arrow-back" iconPosition="left">Zurück zur Startseite</Link>} />
+      <AppMasthead right={<Link href={APP_BASE_URL} icon="arrow-back" iconPosition="left">Zurück zur Startseite</Link>} />
       <RegisterForm />
       <Footer />
     </div>

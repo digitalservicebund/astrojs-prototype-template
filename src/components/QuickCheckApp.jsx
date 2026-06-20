@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Button, Link, Icon, ProgressBar } from '../lib/kern.jsx';
 import { AppMasthead, Footer } from './AppShell.jsx';
-import { APP_BASE_URL } from '../lib/base.js';
+
+const APP_BASE_URL = import.meta.env.BASE_URL;
 
 const OPTIONS = [
   { id: "arbeiten",   icon: "work",        label: "arbeiten." },

@@ -4,7 +4,8 @@ import "@kern-ux/native/dist/fonts/fira-sans.css";
 import "../styles/global.css";
 import AuthApp from "../components/AuthApp.jsx";
 import packageJson from "../../package.json";
-import { APP_BASE_URL } from "../lib/base.js";
+
+const APP_BASE_URL = import.meta.env.BASE_URL;
 
 const passwordHash = packageJson.config.passwordHash;
 ---
