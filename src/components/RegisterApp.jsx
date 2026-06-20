@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, Input, Checkbox, Link, Divider } from '../lib/kern.jsx';
-import { AppMasthead, FLAG } from './AppShell.jsx';
+import { AppMasthead, Footer } from './AppShell.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -42,8 +42,9 @@ function RegisterForm() {
 export default function App() {
   return (
     <div>
-      <AppMasthead right={<Link href={BASE} icon="arrow-back" iconPosition="left">Zurück zur Startseite</Link>} wappenColors={FLAG} />
+      <AppMasthead right={<Link href={BASE} icon="arrow-back" iconPosition="left">Zurück zur Startseite</Link>} />
       <RegisterForm />
+      <Footer />
     </div>
   );
 }

@@ -1,13 +1,32 @@
-import { Link, KernWappen } from '../lib/kern.jsx';
+import { Link, KernWappen, FLAG } from '../lib/kern.jsx';
+import { APP_BASE_URL } from '../lib/base.js';
 
-const BASE = import.meta.env.BASE_URL;
-
-export const FLAG = {
-  1:"#DC0000", 2:"#DC0000", 3:"#DC0000", 4:"#000000",
-  6:"#DC0000", 7:"#F0B405", 8:"#DC0000", 9:"#DC0000",
-  10:"#DC0000", 11:"#000000", 13:"#DC0000", 14:"#F0B405",
-  15:"#F0B405", 17:"#000000"
-};
+const FOOTER_COLUMNS = [
+    {
+        title: "Service",
+        links: [
+            { label: "Jobbörse" },
+            { label: "Anerkennung" },
+            { label: "Visa & Einreise" },
+        ],
+    },
+    {
+        title: "Hilfe",
+        links: [
+            { label: "Häufige Fragen" },
+            { label: "Beratung finden" },
+            { label: "Kontakt" },
+        ],
+    },
+    {
+        title: "Über uns",
+        links: [
+            { label: "Work and Stay Germany" },
+            { label: "Partner" },
+            { label: "Presse" },
+        ],
+    },
+];
 
 export function GermanFlag() {
   return (
@@ -19,7 +38,7 @@ export function GermanFlag() {
   );
 }
 
-export function AppMasthead({ right, wappenColors }) {
+export function AppMasthead({ right }) {
   return (
     <header style={{ background:"var(--kern-color-layout-background-default)" }}>
       <div style={{ background:"rgb(240,240,240)", padding:"5px 0" }}>
@@ -30,8 +49,8 @@ export function AppMasthead({ right, wappenColors }) {
       </div>
       <div style={{ borderBottom:"1px solid var(--kern-color-layout-border)" }}>
         <div className="wrap" style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:24, padding:"16px 0" }}>
-          <a href={BASE} style={{ display:"flex", alignItems:"center", gap:10, textDecoration:"none", color:"var(--kern-color-layout-text-default)" }}>
-            <KernWappen size={56} color="var(--kern-color-layout-text-default)" colors={wappenColors} />
+          <a href={APP_BASE_URL} style={{ display:"flex", alignItems:"center", gap:10, textDecoration:"none", color:"var(--kern-color-layout-text-default)" }}>
+            <KernWappen size={56} color="var(--kern-color-layout-text-default)" colors={FLAG} />
             <span style={{ fontWeight:600, fontSize:24, lineHeight:1.05, whiteSpace:"pre-line" }}>{"Work and Stay\nin Germany"}</span>
           </a>
           {right}
@@ -41,7 +60,7 @@ export function AppMasthead({ right, wappenColors }) {
   );
 }
 
-export function Footer({ serviceName, wappenColors, columns = [], legalLinks = ["Impressum", "Datenschutz", "Barrierefreiheit", "Kontakt"] }) {
+export function Footer({ serviceName = 'Work and Stay in Germany', legalLinks = ["Impressum", "Datenschutz", "Barrierefreiheit", "Kontakt"] }) {
   return (
     <footer style={{
       background: 'var(--kern-color-layout-background-hued)',
@@ -55,10 +74,10 @@ export function Footer({ serviceName, wappenColors, columns = [], legalLinks = [
         maxWidth: '78rem', margin: '0 auto',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--kern-metric-space-x-small)', minWidth: 200 }}>
-          <KernWappen size={48} colors={wappenColors} />
+          <KernWappen size={48} colors={FLAG} />
           <span style={{ fontWeight: 'var(--kern-typography-font-weight-semi-bold)', fontSize: 'var(--kern-typography-font-size-medium-static)' }}>{serviceName}</span>
         </div>
-        {columns.map((col, i) => (
+        {FOOTER_COLUMNS.map((col, i) => (
           <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--kern-metric-space-x-small)', minWidth: 160 }}>
             <div style={{
               fontWeight: 'var(--kern-typography-font-weight-semi-bold)',

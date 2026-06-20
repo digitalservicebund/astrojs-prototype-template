@@ -1,5 +1,5 @@
 import { Button, Link, DescriptionList, SectionCard, SummaryRow } from '../lib/kern.jsx';
-import { AppMasthead, FLAG } from './AppShell.jsx';
+import { AppMasthead, Footer } from './AppShell.jsx';
 import { UserChip, StatusChip, ProfileSidebar } from './ProfileShared.jsx';
 
 const BASE = import.meta.env.BASE_URL;
@@ -16,7 +16,7 @@ const SECTIONS_DATA = [
 export default function App() {
   return (
     <div>
-      <AppMasthead right={<div style={{ display:"flex", alignItems:"center", gap:24 }}><Link href={BASE} icon="arrow-back" iconPosition="left">Zur Startseite</Link><UserChip /></div>} wappenColors={FLAG} />
+      <AppMasthead right={<div style={{ display:"flex", alignItems:"center", gap:24 }}><Link href={BASE} icon="arrow-back" iconPosition="left">Zur Startseite</Link><UserChip /></div>} />
       <main className="wrap" style={{ padding:"40px 32px 64px" }}>
         <h1 style={{ font:"600 40px/1.15 var(--kern-typography-font-family-fira-sans)", margin:"0 0 8px", color:"var(--kern-color-layout-text-default)" }}>Mein Profil</h1>
         <p style={{ font:"400 21px/1.5 var(--kern-typography-font-family-fira-sans)", color:"var(--kern-color-layout-text-muted)", margin:"0 0 32px" }}>
@@ -65,6 +65,7 @@ export default function App() {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

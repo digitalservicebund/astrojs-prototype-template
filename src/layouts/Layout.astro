@@ -4,57 +4,14 @@ import "@kern-ux/native/dist/fonts/fira-sans.css";
 import "../styles/global.css";
 import { Footer } from "../components/AppShell";
 import packageJson from "../../package.json";
+import { APP_BASE_URL } from "../lib/base.js";
 
 interface Props {
     title: string;
 }
 const { title } = Astro.props;
-const base = import.meta.env.BASE_URL;
 const passwordHash = packageJson.config.passwordHash;
 
-const FLAG = {
-    1: "#DC0000",
-    2: "#DC0000",
-    3: "#DC0000",
-    4: "#000000",
-    6: "#DC0000",
-    7: "#F0B405",
-    8: "#DC0000",
-    9: "#DC0000",
-    10: "#DC0000",
-    11: "#000000",
-    13: "#DC0000",
-    14: "#F0B405",
-    15: "#F0B405",
-    17: "#000000",
-};
-
-const FOOTER_COLUMNS = [
-    {
-        title: "Service",
-        links: [
-            { label: "Jobbörse" },
-            { label: "Anerkennung" },
-            { label: "Visa & Einreise" },
-        ],
-    },
-    {
-        title: "Hilfe",
-        links: [
-            { label: "Häufige Fragen" },
-            { label: "Beratung finden" },
-            { label: "Kontakt" },
-        ],
-    },
-    {
-        title: "Über uns",
-        links: [
-            { label: "Work and Stay Germany" },
-            { label: "Partner" },
-            { label: "Presse" },
-        ],
-    },
-];
 ---
 
 <!doctype html>
@@ -62,13 +19,13 @@ const FOOTER_COLUMNS = [
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+        <link rel="icon" type="image/svg+xml" href={`${APP_BASE_URL}favicon.svg`} />
         <link
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200&display=block"
         />
         <title>{title}</title>
-        <script define:vars={{ passwordHash, base }}>
+        <script define:vars={{ passwordHash, base: APP_BASE_URL }}>
             var c = document.cookie.split("; ").find(function(r) { return r.startsWith("ui-password="); });
             var v = c ? c.split("=")[1] : "";
             if (v !== passwordHash) { window.location.replace(base + "auth"); }
@@ -76,10 +33,5 @@ const FOOTER_COLUMNS = [
     </head>
     <body class="kern">
         <slot />
-        <Footer
-            serviceName="Work and Stay in Germany"
-            wappenColors={FLAG}
-            columns={FOOTER_COLUMNS}
-        />
     </body>
 </html>

@@ -1,7 +1,6 @@
 import { Button, Card, Select, Icon, Link, KernWappen } from '../lib/kern.jsx';
-import { GermanFlag, FLAG } from './AppShell.jsx';
-
-const BASE = import.meta.env.BASE_URL;
+import { GermanFlag, Footer } from './AppShell.jsx';
+import { APP_BASE_URL } from '../lib/base.js';
 
 const SERVICES = [
   { icon: "work", badge: "37.579 Jobs!", title: "Job in Deutschland finden",
@@ -48,7 +47,7 @@ function Masthead() {
         <TopUtility />
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24, padding: "16px 0 28px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <KernWappen size={56} color="var(--kern-color-layout-text-default)" colors={FLAG} />
+            <KernWappen size={56} color="var(--kern-color-layout-text-default)" />
             <span style={{ fontWeight: 600, fontSize: 24, lineHeight: 1.05, whiteSpace: "pre-line", color: "var(--kern-color-layout-text-default)" }}>{"Work and Stay\nin Germany"}</span>
           </div>
           <div style={{ display: "flex", alignItems: "stretch", gap: 16 }}>
@@ -78,7 +77,7 @@ function Hero() {
           <h2 style={{ font: "600 32px/1.2 var(--kern-typography-font-family-default)", margin: "0 0 24px", color: "var(--kern-color-layout-text-default)" }}>Work&Stay Check</h2>
           <Select label="Ich bin Staatsbürger:in von" options={["Brasilien", "Indien", "Philippinen", "Marokko", "Vietnam"]} />
           <div style={{ marginTop: 24 }}>
-            <Button appearance="primary" fullWidth onClick={() => { window.location.href = BASE + "quick-check"; }}>Check beginnen</Button>
+            <Button appearance="primary" fullWidth onClick={() => { window.location.href = APP_BASE_URL + "quick-check"; }}>Check beginnen</Button>
           </div>
         </div>
       </div>
@@ -127,6 +126,7 @@ export default function App() {
       <Masthead />
       <Hero />
       <Services />
+      <Footer />
     </div>
   );
 }

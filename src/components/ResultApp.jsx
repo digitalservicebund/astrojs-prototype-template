@@ -1,12 +1,11 @@
 import { Button, Card, Badge, Alert, Link, Icon } from '../lib/kern.jsx';
-import { AppMasthead, FLAG } from './AppShell.jsx';
-
-const BASE = import.meta.env.BASE_URL;
+import { AppMasthead, Footer } from './AppShell.jsx';
+import { APP_BASE_URL } from '../lib/base.js';
 
 export default function App() {
   return (
     <div>
-      <AppMasthead right={<Link href={BASE} icon="arrow-back" iconPosition="left">Zur Startseite</Link>} wappenColors={FLAG} />
+      <AppMasthead right={<Link href={APP_BASE_URL} icon="arrow-back" iconPosition="left">Zur Startseite</Link>} />
       <main className="wrap" style={{ padding:"40px 32px 64px" }}>
         <div className="col">
           <div style={{ marginBottom:16 }}>
@@ -64,6 +63,7 @@ export default function App() {
           </Card>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Button, Link, Icon, ProgressBar } from '../lib/kern.jsx';
-import { AppMasthead, FLAG } from './AppShell.jsx';
-
-const BASE = import.meta.env.BASE_URL;
+import { AppMasthead, Footer } from './AppShell.jsx';
+import { APP_BASE_URL } from '../lib/base.js';
 
 const OPTIONS = [
   { id: "arbeiten",   icon: "work",        label: "arbeiten." },
@@ -45,7 +44,7 @@ export default function App() {
   const [choice, setChoice] = useState(null);
   return (
     <div>
-      <AppMasthead wappenColors={FLAG} right={<Link href={BASE} icon="close" iconPosition="left">Check abbrechen</Link>} />
+      <AppMasthead right={<Link href={APP_BASE_URL} icon="close" iconPosition="left">Check abbrechen</Link>} />
       <main className="wrap" style={{ padding:"40px 32px 64px" }}>
         <div className="col">
           <ProgressBar value={1} max={5} label="Schritt 1 von 5" />
@@ -62,11 +61,12 @@ export default function App() {
             </div>
           </fieldset>
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginTop:32 }}>
-            <Button appearance="tertiary" icon="arrow-back" iconPosition="left" onClick={() => { window.location.href = BASE; }}>Zurück</Button>
-            <Button appearance="primary" icon="arrow-forward" disabled={!choice} onClick={() => { if (choice) window.location.href = BASE + "result"; }}>Weiter</Button>
+            <Button appearance="tertiary" icon="arrow-back" iconPosition="left" onClick={() => { window.location.href = APP_BASE_URL; }}>Zurück</Button>
+            <Button appearance="primary" icon="arrow-forward" disabled={!choice} onClick={() => { if (choice) window.location.href = APP_BASE_URL + "result"; }}>Weiter</Button>
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }
