@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && mv dist dist_tmp && mkdir dist && mv dist_tmp dist/$npm_package_config_distDir",
+    "build:pages": "astro build && mv dist dist_tmp && mkdir dist && mv dist_tmp dist/$npm_package_config_distDir",
     "preview": "astro preview",
     "astro": "astro"
   },
