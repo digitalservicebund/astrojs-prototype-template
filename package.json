@@ -4,12 +4,11 @@
   "version": "0.0.1",
   "config": {
     "distDir": "v0.1",
-    "passwordHash": "7e69f1256856a0dfaa4f6dd69c1a70028c71f77181e5d81e9db4ea658fe9a15c"
+    "passwordHash": "aed22891156d945c422d237bca4536543beee65e28bd26a8efa94a4690d7a43a"
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "build:pages": "astro build",
+    "build": "astro build && mv dist dist_tmp && mkdir dist && mv dist_tmp dist/$npm_package_config_distDir",
     "preview": "astro preview",
     "astro": "astro"
   },

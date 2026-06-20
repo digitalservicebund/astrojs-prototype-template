@@ -22,7 +22,3 @@ The URL where the project is built/dist could be found in `package.json#config.d
 ## Password protection
 
 The app is currently protected via a front-end based hash comparison. It is not considered secure, as the content can still be viewed by someone who knows where to look. For the purpose of this demo, this is an accepted risk.
-
-```
-Current password: wsa-2027
-```
