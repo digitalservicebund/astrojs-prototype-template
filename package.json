@@ -4,12 +4,12 @@
   "version": "0.0.1",
   "config": {
     "distDir": "v0.1",
-    "passwordHash": "aed22891156d945c422d237bca4536543beee65e28bd26a8efa94a4690d7a43a"
+    "passwordHash": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:pages": "ASTRO_BASE=/wsa-prototype/$npm_package_config_distDir/ astro build && mv dist dist_tmp && mkdir dist && mv dist_tmp dist/$npm_package_config_distDir",
+    "build:pages": "ASTRO_BASE=/astrojs-prototype-template/$npm_package_config_distDir/ astro build && mv dist dist_tmp && mkdir dist && mv dist_tmp dist/$npm_package_config_distDir",
     "preview": "astro preview",
     "astro": "astro",
     "password": "bun scripts/password.js"

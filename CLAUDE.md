@@ -1,10 +1,16 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance when working with code in this repository.
 
 ## About
 
-A prototype for the Work and Stay Agentur (WSA) Platform — a German government service for skilled professionals relocating to Germany. All content is currently static/mock data. GitHub as a content backend is planned but not yet implemented.
+A generic prototype template built with Astro, React, and `@kern-ux/native`. Designed as a starter snapshot for new government digital services and prototype projects.
+
+## Pages & Routes
+
+- `/` (`src/pages/index.astro`): Minimal index landing page describing the scope of the template.
+- `/storybook` (`src/pages/storybook.astro`): Full interactive Kern UX component showcase.
+- `/auth` (`src/pages/auth.astro`): SHA-256 password login page.
 
 ## Commands
 
@@ -13,25 +19,25 @@ bun install       # Install dependencies
 bun dev           # Dev server at localhost:4321
 bun run build     # Production build to ./dist/
 bun preview       # Preview build locally
+bun password <pw> # Update protected password in package.json
 ```
 
 For GitHub Pages deployment, the `build:pages` script moves `index.html` into a versioned subdirectory — this is handled by CI, not local development.
 
 ## Architecture
 
-**Routing**: Astro file-based routing. Each page in `src/pages/` maps to a route. All pages wrap in `src/layouts/Layout.astro`, which imports the Kern UX design system CSS and defines the shared header/footer via `AppShell.jsx`.
+**Routing**: Astro file-based routing. All pages wrap in `src/layouts/Layout.astro`, which imports the Kern UX design system CSS and enforces authentication checks.
 
-**React components**: Pages are `.astro` files that mount a single React app component each (e.g. `index.astro` → `IndexApp.jsx`). All React components use `client:only="react"` — there is no server-side React rendering.
+**React components**: Pages mount React app components (e.g. `index.astro` → `IndexApp.jsx`, `storybook.astro` → `StorybookApp.jsx`). All React components use `client:only="react"`.
 
-**Design system**: [`@kern-ux/native`](https://kern.digitalservice.bund.de) is the German government UX library. Styling is done entirely via Kern CSS custom properties and inline styles — no Tailwind, no CSS modules. The `src/lib/kern.jsx` file is a local component library wrapping Kern tokens into reusable React components (Button, Card, Input, etc.).
-
-**Base path**: The site is deployed to `https://digitalservicebund.github.io/wsa-prototype/{config.distDir}` (see `package.json#config.distDir`). Use `import.meta.env.BASE_URL` for the base of internal links.
-
-**Mock data**: All user flows (the Amira Khan profile, IT professional visa results, etc.) use hardcoded example data. There is no API integration yet.
+**Design system**: [`@kern-ux/native`](https://kern.digitalservice.bund.de) is the German government UX library. Styling uses Kern CSS custom properties and utility classes. The `src/lib/kern.jsx` file provides React wrapper components (Button, Card, Input, Select, Badge, Alert, Icon, ProgressBar, SectionCard, DescriptionList, KernWappen, etc.).
 
 ## Key Files
 
-- `astro.config.mjs` — Astro config with React integration and GitHub Pages base path
-- `src/lib/kern.jsx` — Local component library (Icon, Button, Card, Input, Select, Badge, etc.)
-- `src/components/AppShell.jsx` — Shared masthead and footer used across all pages
+- `astro.config.mjs` — Astro config with React integration
+- `src/lib/kern.jsx` — React component library wrapping `@kern-ux/native`
+- `src/components/IndexApp.jsx` — Minimal index landing page component
+- `src/components/StorybookApp.jsx` — Storybook component showcase app
+- `src/components/AuthApp.jsx` — Authentication application
+- `src/components/AppShell.jsx` — Shared masthead and footer
 - `.github/workflows/deploy.yml` — GitHub Actions deployment to GitHub Pages

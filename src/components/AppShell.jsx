@@ -39,7 +39,7 @@ export function GermanFlag() {
   );
 }
 
-export function AppMasthead({ right }) {
+export function AppMasthead({ title = "Prototyp Template", right }) {
   return (
     <header style={{ background:"var(--kern-color-layout-background-default)" }}>
       <div style={{ background:"rgb(240,240,240)", padding:"5px 0" }}>
@@ -50,9 +50,9 @@ export function AppMasthead({ right }) {
       </div>
       <div style={{ borderBottom:"1px solid var(--kern-color-layout-border)" }}>
         <div className="wrap" style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:24, padding:"16px 0" }}>
-          <a href={APP_BASE_URL} style={{ display:"flex", alignItems:"center", gap:10, textDecoration:"none", color:"var(--kern-color-layout-text-default)" }}>
-            <KernWappen size={56} color="var(--kern-color-layout-text-default)" colors={FLAG} />
-            <span style={{ fontWeight:600, fontSize:24, lineHeight:1.05, whiteSpace:"pre-line" }}>{"Work and Stay\nin Germany"}</span>
+          <a href={APP_BASE_URL} style={{ display:"flex", alignItems:"center", gap:12, textDecoration:"none", color:"var(--kern-color-layout-text-default)" }}>
+            <KernWappen size={52} color="var(--kern-color-layout-text-default)" colors={FLAG} />
+            <span style={{ fontWeight:600, fontSize:22, lineHeight:1.1, whiteSpace:"pre-line" }}>{title}</span>
           </a>
           {right}
         </div>
@@ -61,7 +61,7 @@ export function AppMasthead({ right }) {
   );
 }
 
-export function Footer({ serviceName = 'Work and Stay in Germany', legalLinks = ["Impressum", "Datenschutz", "Barrierefreiheit", "Kontakt"] }) {
+export function Footer({ serviceName = 'Prototyp Template', legalLinks = ["Impressum", "Datenschutz", "Barrierefreiheit", "Kontakt"] }) {
   return (
     <footer style={{
       background: 'var(--kern-color-layout-background-hued)',
@@ -74,8 +74,8 @@ export function Footer({ serviceName = 'Work and Stay in Germany', legalLinks = 
         padding: 'var(--kern-metric-space-x-large) var(--kern-metric-space-large)',
         maxWidth: '78rem', margin: '0 auto',
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--kern-metric-space-x-small)', minWidth: 200 }}>
-          <KernWappen size={48} colors={FLAG} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--kern-metric-space-small)', minWidth: 200 }}>
+          <KernWappen size={44} colors={FLAG} />
           <span style={{ fontWeight: 'var(--kern-typography-font-weight-semi-bold)', fontSize: 'var(--kern-typography-font-size-medium-static)' }}>{serviceName}</span>
         </div>
         {FOOTER_COLUMNS.map((col, i) => (

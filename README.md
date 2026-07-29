@@ -1,36 +1,40 @@
-# Kern/AstroJS Prototype
+# Kern / AstroJS Prototype Template
 
-A prototype built with Astro and GitHub as a content backend, this is a working experiment to validate UI patterns, content structures, and user flows.
+A generic prototype starter template built with Astro, React, and `@kern-ux/native`. This template serves as a foundation for building new German government digital service prototypes with built-in component wrappers and password protection.
+
+## Pages & Structure
+
+- `/` – Minimal index landing page describing the template scope.
+- `/storybook` – Interactive Storybook showcase of all components in `src/lib/kern.jsx`.
+- `/auth` – Built-in password login flow.
+
+## Features
+
+- **Kern UX Design System**: Pre-configured with `@kern-ux/native` styles, typography, and icons.
+- **Component Showcase (Storybook)**: Interactive showcase of all components in `src/lib/kern.jsx` (Buttons, Inputs, Select, Checkboxes, Alerts, Badges, Progress Bars, Cards, Description Lists, Icons, KernWappen).
+- **Built-in Auth Flow**: Password protection via SHA-256 client hash check (`/auth`).
 
 ## Setup
-### Checkout repo with submodules recursively
 
-```
+```bash
 git clone --recurse-submodules <repo-url>
+cd astrojs-prototype-template
+bun install
 ```
 
-### Install
-| Command           | Action                                      |
-| :---------------- | :------------------------------------------ |
-| `bun install`     | Install dependencies                        |
-| `bun dev`         | Start local dev server at `localhost:4321`  |
-| `bun run build`   | Build production site to `./dist/`          |
-| `bun run preview` | Preview build locally before deploying      |
+## Development Commands
 
-## Github Pages
+| Command | Description |
+| :--- | :--- |
+| `bun dev` | Start local dev server at `http://localhost:4321` |
+| `bun run build` | Build production site to `./dist/` |
+| `bun run preview` | Preview production build locally |
+| `bun password <newPw>` | Update UI access password hash in `package.json` |
 
-The URL where the project is built/dist could be found in `package.json#config.distDir`
+## Password Protection
 
-```
-→ https://digitalservicebund.github.io/wsa-prototype/{config.distDir}
-```
+The prototype features front-end password protection via SHA-256 hash comparison. To change the password:
 
-## Password protection
-
-The app is currently protected via a front-end based hash comparison. It is not considered secure, as the content can still be viewed by someone who knows where to look. For the purpose of this demo, this is an accepted risk.
-
-### Change password
-
-```
-bun password myNewPassword # updates package.json
+```bash
+bun password myNewPassword
 ```

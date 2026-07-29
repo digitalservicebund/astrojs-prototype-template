@@ -6,7 +6,7 @@ async function sha256(message) {
   return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-export default function AuthApp({ passwordHash, base }) {
+export default function AuthApp({ passwordHash, base, title = "Prototyp Template" }) {
   const [input, setInput] = useState('');
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -44,7 +44,7 @@ export default function AuthApp({ passwordHash, base }) {
         border: '1px solid var(--kern-color-layout-border)',
         borderRadius: 8,
       }}>
-        <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>Work and Stay Germany</h1>
+        <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>{title}</h1>
         <p style={{ margin: 0, color: 'var(--kern-color-layout-text-muted-contextual)' }}>
           Bitte geben Sie das Passwort ein, um fortzufahren.
         </p>
