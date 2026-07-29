@@ -31,10 +31,3 @@ bun install
 | `bun run preview` | Preview production build locally |
 | `bun password <newPw>` | Update UI access password hash in `package.json` |
 
-## Password Protection
-
-The prototype features front-end password protection via SHA-256 hash comparison. To change the password:
-
-```bash
-bun password myNewPassword
-```
