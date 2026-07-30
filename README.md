@@ -1,3 +1,6 @@
+<img width="1672" height="440" alt="image" src="https://github.com/user-attachments/assets/e885b154-8947-4622-9bdc-fa72a7ad3ff7" />
+
+
 # Kern / AstroJS Prototype Template
 
 A generic prototype starter template built with Astro, React, and `@kern-ux/native`. This template serves as a foundation for building new German government digital service prototypes with built-in component wrappers and password protection.
