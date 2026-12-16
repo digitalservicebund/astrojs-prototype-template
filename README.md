@@ -20,7 +20,7 @@ A generic prototype starter template built with Astro, React, and `@kern-ux/nati
 ## Setup
 
 ```bash
-git clone --recurse-submodules <repo-url>
+git clone --recurse-submodules <this-repo-url>
 cd astrojs-prototype-template
 bun install
 ```

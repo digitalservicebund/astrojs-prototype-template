@@ -1,5 +1,6 @@
 {
-  "name": "github-pages",
+  "name": "astrojs-prototype-template",
+  "license": "MIT",
   "type": "module",
   "version": "0.0.1",
   "config": {
